@@ -142,18 +142,32 @@
     app.appendChild(c);
   }
 
-  document.getElementById('save').addEventListener('click', () => {
+  const pw = document.getElementById('pw');
+  try { pw.value = sessionStorage.getItem('lt_pw') || ''; } catch (e) {}
+  const saveBtn = document.getElementById('save');
+
+  saveBtn.addEventListener('click', async () => {
     if (!data) return;
+    if (!pw.value) { msg.textContent = 'Please type the admin password first.'; msg.className = 'err'; pw.focus(); return; }
     data.business.hours = (data.business.hours || []).filter(h => h && h.day);
-    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'default-content.json';
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    msg.textContent = 'Downloaded! Now upload default-content.json to your website to publish.'; msg.className = 'ok';
+    saveBtn.disabled = true; msg.textContent = 'Saving…'; msg.className = '';
+    try {
+      const r = await fetch('api/content', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + pw.value },
+        body: JSON.stringify(data)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Save failed (' + r.status + ').');
+      try { sessionStorage.setItem('lt_pw', pw.value); } catch (e) {}
+      msg.textContent = '✓ Saved! Your website is updated.'; msg.className = 'ok';
+    } catch (e) {
+      msg.textContent = e.message; msg.className = 'err';
+    } finally { saveBtn.disabled = false; }
   });
 
-  fetch(new URL('default-content.json', document.baseURI), { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  const load = p => fetch(new URL(p, document.baseURI), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  load('api/content').catch(() => load('default-content.json'))
     .then(j => { data = j; render(); })
     .catch(e => { app.innerHTML = '<p class="helper">Could not load the website content (' + esc(e.message) + '). Make sure you opened this page from your website.</p>'; });
 })();

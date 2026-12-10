@@ -5,11 +5,12 @@
 
   async function getContent() {
     if (!contentPromise) {
-      const url = new URL('default-content.json', document.baseURI);
-      contentPromise = fetch(url.toString(), { cache: 'no-cache' }).then(response => {
+      const load = path => fetch(new URL(path, document.baseURI).toString(), { cache: 'no-store' }).then(response => {
         if (!response.ok) throw new Error('Website content could not be loaded (' + response.status + ').');
         return response.json();
-      }).then(content => {
+      });
+      /* Saved content from the admin page first; the bundled file is the fallback. */
+      contentPromise = load('api/content').catch(() => load('default-content.json')).then(content => {
         if (!content || typeof content !== 'object' || !content.business) {
           throw new Error('The website content file is incomplete.');
         }

@@ -16,12 +16,13 @@
   <section class="intro">
     <p class="eyebrow">ADMIN</p>
     <h1>Edit your website</h1>
-    <p>Change anything below, then press <b>Save changes</b> at the bottom. Your browser will download a file called <code>default-content.json</code>. Upload that file to your website (replace the old one) and your changes go live.</p>
+    <p>Change anything below, then press <b>Save changes</b> at the bottom. Your website updates straight away. Nothing else to do.</p>
   </section>
   <div id="app"><p class="helper">Loading…</p></div>
 </main>
 <div class="savebar">
   <span id="msg" role="status" aria-live="polite">No changes yet</span>
+  <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" aria-label="Admin password">
   <button class="button primary" id="save" type="button">Save changes</button>
 </div>
 <script src="admin.js"></script>

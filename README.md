@@ -1,6 +1,6 @@
 # Local Treats Ice Cream Website
 
-A simple static website. Upload every file in this folder (there are no sub-folders) to any web host.
+A simple static website. Upload every file in this folder to Vercel (via GitHub). Keep the `api` folder as a folder.
 
 ## Files
 
@@ -10,7 +10,8 @@ A simple static website. Upload every file in this folder (there are no sub-fold
 | `go.html` | QR landing page (payment, website, subscribe) |
 | `pay.html` | EFT banking details with copy buttons |
 | `confirm.html` | Subscription confirmation page |
-| `admin.html` | No-login content editor |
+| `admin.html` | Admin page (password to save) |
+| `api/content.js`, `package.json` | Small Vercel function that saves and serves the content |
 | `styles.css`, `admin.css` | Styles |
 | `*.js` | Scripts (`config.js` holds the EmailJS keys) |
 | `default-content.json` | All editable text, menu, prices, media and payment details |
@@ -25,9 +26,17 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000`. Don't open the HTML files straight from disk; the site loads its content over HTTP.
 
-## Admin editor
+## Admin page (one-click save)
 
-Open `admin.html`, change the fields, then click **Save changes**. Replace `default-content.json` on your host with the downloaded file.
+Open `/admin.html`, change the fields, type the admin password and press **Save changes**. The website updates straight away. The saved content lives in Vercel Blob storage; `default-content.json` is only the starting copy.
+
+### One-time Vercel setup
+
+1. Vercel dashboard → your project → **Storage** → **Create** → **Blob** → connect it to the project (this adds `BLOB_READ_WRITE_TOKEN` automatically).
+2. Project → **Settings → Environment Variables** → add `ADMIN_PASSWORD` with the password you want.
+3. **Deployments** → redeploy the latest deployment.
+
+The `api/` folder and `package.json` must be uploaded too (keep `content.js` inside the `api` folder).
 
 ## EmailJS subscription setup
 
