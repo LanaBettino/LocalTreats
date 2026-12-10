@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Treats Ice Cream | Scoops of Happiness – Soshanguve</title>
+<meta name="description" content="Local Treats Ice Cream in Soshanguve Block G. Four signature flavours, piled-high cups and tubs, made with love every scoop. See the menu, prices and photos.">
+<meta name="theme-color" content="#0656c5">
+<meta property="og:title" content="Local Treats Ice Cream | Scoops of Happiness">
+<meta property="og:description" content="Piled-high cups and tubs in four signature flavours. Soshanguve Block G.">
+<meta property="og:image" content="picture4.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M11 21h18L20 38z' fill='%23ffc928'/%3E%3Ccircle cx='20' cy='17' r='9' fill='%23f30a63'/%3E%3Ccircle cx='20' cy='10' r='6.5' fill='%230a8bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="banner" class="banner" hidden></div>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Local Treats Ice Cream home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 21h18L20 38z" fill="#ffc928"/><circle cx="20" cy="17" r="9" fill="#f30a63"/><circle cx="20" cy="10" r="6.5" fill="#0a8bff"/><circle cx="16" cy="9" r="1.1" fill="#fff"/><circle cx="24" cy="13" r="1.1" fill="#fff"/><circle cx="19" cy="18" r="1.1" fill="#fff"/></svg>
+      <b>Local Treats <em>Ice Cream</em></b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#flavours">Flavours</a><a href="#menu">Menu &amp; prices</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#visit">Find us</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-line" href="pay.html">Pay now</a>
+      <a class="btn btn-pink" href="#join">Get updates</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Soshanguve · Block G</span>
+      <h1 class="d" id="h1">Scoops of <span>Happiness</span></h1>
+      <p class="lead" id="heroLead">Piled-high cups and tubs stacked with sauces, wafers and sweet toppings. Made with love, every scoop.</p>
+      <div class="actions">
+        <a class="btn btn-white" href="#menu">See the menu</a>
+        <a class="btn btn-ghost" href="pay.html">Pay for your order</a>
+      </div>
+      <div class="facts" id="heroFacts"></div>
+    </div>
+    <div class="hero-art">
+      <div class="arch"><img id="heroImg" src="picture4.jpg" alt="Three ice cream cups piled with sauces, Oreos and wafer rolls" fetchpriority="high"></div>
+      <div class="tag t1"><b>4</b>signature flavours</div>
+      <div class="tag t2"><b id="fromPrice">R40</b>cups from</div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30c120 28 240 28 360 8s240-34 360-30 240 34 360 38 240-14 360-30v44H0z"/></svg>
+</section>
+
+<section id="flavours" aria-labelledby="fl-h">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Signature flavours</span><h2 class="d" id="fl-h">Pick your favourite</h2><p>Four local favourites, each stacked by hand. Add a Magnum dupe to any size for the full treat.</p></div>
+    <div class="flavours" id="flavourGrid"></div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="head center rv"><span class="kicker">Menu &amp; prices</span><h2 class="d" id="menu-h">Choose your size</h2><p>Every size comes in all four flavours.</p></div>
+    <div class="sizes" id="sizeGrid"></div>
+    <div class="menu-actions rv">
+      <a class="btn btn-pink" href="pay.html">Pay now</a>
+      <a class="btn btn-line" href="menu-poster.jpg" target="_blank" rel="noopener">View printed menu</a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Gallery</span><h2 class="d" id="gal-h">Fresh from the window</h2><p>Real cups, real customers. Tap a photo to see it bigger.</p></div>
+    <div class="masonry" id="gallerySlot"></div>
+  </div>
+</section>
+
+<section id="videos" aria-labelledby="vid-h">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Watch</span><h2 class="d" id="vid-h">See it stacked</h2><p>Tap a clip to pause or play.</p></div>
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="pic rv"><img id="storyImg" src="picture6.jpg" alt="A choco treat cup held in a hand" loading="lazy"></div>
+    <div class="rv">
+      <span class="script">Made with love, every scoop!</span>
+      <h2 class="d" style="margin-top:8px">Local, loved &amp; stacked high</h2>
+      <p id="aboutText"></p>
+      <a class="btn btn-white" href="#visit">Find us</a>
+    </div>
+  </div>
+</section>
+
+<section id="join" aria-labelledby="join-h">
+  <div class="wrap join">
+    <div class="rv">
+      <span class="eyebrow">Scoop Club</span>
+      <h2 class="d" id="join-h" style="margin-top:18px">Never miss a new flavour</h2>
+      <ul class="perks"><li>New flavours and special offers</li><li>Opening-hours changes and closures</li><li>Free. You can ask us to unsubscribe you at any time.</li></ul>
+    </div>
+    <form class="card-form rv" id="subForm" novalidate>
+      <h3 class="d">Subscribe for updates</h3>
+      <p class="s">Enter your email to receive occasional news, new flavours and special offers.</p>
+      <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+      <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent"><span>Yes, I would like to receive occasional emails from <span data-b="name">Local Treats Ice Cream</span> about new flavours and offers. I can unsubscribe at any time.</span></label>
+      <button class="btn btn-pink" type="submit">Subscribe</button>
+      <p class="sub-msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Visit us</span><h2 class="d" id="visit-h">Find us in Soshanguve</h2></div>
+    <div class="visit">
+      <div class="info rv">
+        <h3 class="d">Say hello</h3>
+        <dl style="display:grid;gap:20px">
+          <div><dt>Call or WhatsApp</dt><dd><a data-b="call" href="#" id="phoneLink"><span data-b="phone"></span></a></dd></div>
+          <div><dt>Address</dt><dd data-b="address"></dd></div>
+          <div id="hoursBox"><dt>Opening hours</dt><dd><ul class="hours" id="hoursList"></ul><span id="hoursNote" style="font-weight:500;font-size:15px;color:var(--muted)"></span></dd></div>
+        </dl>
+        <div class="btns"><a class="btn btn-pink" data-b="call" href="#">Call now</a><a class="btn btn-green" data-b="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="pay.html">Pay now</a></div>
+      </div>
+      <div class="map rv" id="mapBox"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><path d="M11 21h18L20 38z" fill="#ffc928"/><circle cx="20" cy="17" r="9" fill="#f30a63"/><circle cx="20" cy="10" r="6.5" fill="#0a8bff"/></svg><b>Local Treats <em>Ice Cream</em></b></a><p style="margin-top:14px;max-width:320px" data-b="tagline"></p></div>
+      <div><h4>Explore</h4><ul><li><a href="#flavours">Flavours</a></li><li><a href="#menu">Menu &amp; prices</a></li><li><a href="#gallery">Gallery</a></li><li><a href="pay.html">Pay now</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a data-b="call" href="#"><span data-b="phone"></span></a></li><li data-b="address"></li><li><a href="go.html">Scan &amp; pay page</a></li><li><a href="admin.html">Admin editor</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> <span data-b="name">Local Treats Ice Cream</span>. All rights reserved.</span><span>To stop receiving updates, reply to our email with “Unsubscribe”.</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

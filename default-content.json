@@ -1,0 +1,198 @@
+{
+  "business": {
+    "name": "Local Treats Ice Cream",
+    "tagline": "Scoops of Happiness",
+    "phone": "060 205 5386",
+    "whatsapp": "27602055386",
+    "email": "",
+    "address": "637 Soshanguve, Block G",
+    "hours": [],
+    "hoursNote": "Message us on WhatsApp to confirm today's opening hours.",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28812.985239773952!2d28.10659412037443!3d-25.484255970298815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ebfc8bb3626d9f7%3A0x4a5f5d8b5483c671!2sSoshanguve%202%20Block%20G%20Clinic%20-%20T.B%20Unit!5e0!3m2!1sen!2sza!4v1791234020728!5m2!1sen!2sza",
+    "about": "From our window in Soshanguve to your hands, every cup is stacked by hand with real sauces, crunchy wafers and sweet toppings. A small local business serving big scoops of happiness."
+  },
+  "banner": {
+    "active": false,
+    "text": ""
+  },
+  "menu": [
+    {
+      "id": "small",
+      "name": "Small cup",
+      "color": "#ee0a60",
+      "items": [
+        {
+          "label": "Ice cream cup",
+          "note": "Without Magnum dupe",
+          "price": 40
+        },
+        {
+          "label": "Ice cream cup",
+          "note": "With Magnum dupe",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "name": "Big cup",
+      "color": "#0656c5",
+      "items": [
+        {
+          "label": "Ice cream big cup",
+          "note": "Without Magnum dupe",
+          "price": 65
+        },
+        {
+          "label": "Ice cream big cup",
+          "note": "With Magnum dupe",
+          "price": 85
+        }
+      ]
+    },
+    {
+      "id": "tub",
+      "name": "Tub",
+      "color": "#65328e",
+      "items": [
+        {
+          "label": "Ice cream tub",
+          "note": "Without Magnum dupe",
+          "price": 90
+        },
+        {
+          "label": "Ice cream tub",
+          "note": "With Magnum dupe",
+          "price": 110
+        }
+      ]
+    }
+  ],
+  "flavours": [
+    {
+      "id": "choco",
+      "name": "Local choco treat",
+      "tone": "choc",
+      "toppings": "Sprinkles, Oreos, choc sauce, choc sticks, KitKat",
+      "image": "picture10.jpg"
+    },
+    {
+      "id": "vanilla",
+      "name": "Local vanilla celeste",
+      "tone": "gold",
+      "toppings": "Sprinkles, caramel or white sauce, vanilla stick, KitKat",
+      "image": "picture7.jpg"
+    },
+    {
+      "id": "bubble",
+      "name": "Local bubble bliss",
+      "tone": "soft",
+      "toppings": "Sprinkles, strawberry sauce, marshmallow, sweets, 1 stick",
+      "image": "picture5.jpg"
+    },
+    {
+      "id": "strawberry",
+      "name": "Local sweet strawberry",
+      "tone": "pink",
+      "toppings": "Sprinkles, sauce, marshmallow, vanilla stick, KitKat",
+      "image": "picture3.jpg"
+    }
+  ],
+  "media": [
+    {
+      "id": "p4",
+      "type": "image",
+      "url": "picture4.jpg",
+      "title": "Choco and strawberry cups"
+    },
+    {
+      "id": "p2",
+      "type": "image",
+      "url": "picture2.jpg",
+      "title": "Vanilla, choco and strawberry"
+    },
+    {
+      "id": "p5",
+      "type": "image",
+      "url": "picture5.jpg",
+      "title": "Bubble bliss and choco treat"
+    },
+    {
+      "id": "p3",
+      "type": "image",
+      "url": "picture3.jpg",
+      "title": "Vanilla celeste and sweet strawberry"
+    },
+    {
+      "id": "p10",
+      "type": "image",
+      "url": "picture10.jpg",
+      "title": "Two choco treats"
+    },
+    {
+      "id": "p7",
+      "type": "image",
+      "url": "picture7.jpg",
+      "title": "Vanilla and choco with lollies"
+    },
+    {
+      "id": "p9",
+      "type": "image",
+      "url": "picture9.jpg",
+      "title": "Choco, vanilla and bubble bliss"
+    },
+    {
+      "id": "p6",
+      "type": "image",
+      "url": "picture6.jpg",
+      "title": "Choco treat with a lolly"
+    },
+    {
+      "id": "p8",
+      "type": "image",
+      "url": "picture8.jpg",
+      "title": "Choco and vanilla trio"
+    },
+    {
+      "id": "v1",
+      "type": "video",
+      "url": "video1.mp4",
+      "poster": "video1.jpg",
+      "title": "Local vanilla celeste"
+    },
+    {
+      "id": "v2",
+      "type": "video",
+      "url": "video2.mp4",
+      "poster": "video2.jpg",
+      "title": "Piled high"
+    },
+    {
+      "id": "v3",
+      "type": "video",
+      "url": "video3.mp4",
+      "poster": "video3.jpg",
+      "title": "Golden caramel crunch"
+    },
+    {
+      "id": "v4",
+      "type": "video",
+      "url": "video4.mp4",
+      "poster": "video4.jpg",
+      "title": "Vanilla with a KitKat"
+    }
+  ],
+  "limits": {
+    "maxPhotos": 24,
+    "maxVideos": 8
+  },
+  "payment": {
+    "accountName": "",
+    "bank": "",
+    "accountNumber": "",
+    "accountType": "",
+    "branchCode": "",
+    "reference": "Your name",
+    "instructions": "Please check every detail below before you pay. Use the payment reference so we can match your payment, and show us the proof of payment."
+  }
+}
