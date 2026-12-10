@@ -176,6 +176,6 @@
 
   load().then(render).catch(error => {
     console.error('Local Treats page load error:', error);
-    App.showError('Some website content could not be loaded. Please refresh the page. If this continues, check that data/default-content.json is present on the website.');
+    App.showError('Some website content could not be loaded. Please refresh the page. If this continues, check that default-content.json is present on the website.');
   });
 })();

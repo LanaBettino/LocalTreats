@@ -1,0 +1,16 @@
+<!--
+  EmailJS template 2: "Announcement"
+    To Email : {{to_email}}
+    Subject  : {{subject}}
+  IMPORTANT: {{{message_html}}} uses THREE braces so the paragraphs render as HTML.
+  Variables used: to_email, subject, message_html, message_text, business_name, site_url, unsubscribe_url
+-->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3e8f2;border-radius:16px;overflow:hidden">
+  <div style="background:#0656c5;color:#ffffff;padding:24px 28px;font-size:22px;font-weight:bold">{{business_name}}</div>
+  <div style="padding:28px;color:#12254a;font-size:16px;line-height:1.6">
+    <h2 style="margin:0 0 16px;color:#01316f">{{subject}}</h2>
+    {{{message_html}}}
+    <p style="text-align:center;margin:26px 0 4px"><a href="{{site_url}}" style="background:#cf0757;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:99px;display:inline-block">Visit our website</a></p>
+  </div>
+  <div style="background:#f3f5f9;padding:16px 28px;font-size:13px;color:#56637f">You are receiving this because you subscribed to updates from {{business_name}}. <a href="{{unsubscribe_url}}" style="color:#0656c5">Unsubscribe</a></div>
+</div>

@@ -5,7 +5,7 @@
 
   async function getContent() {
     if (!contentPromise) {
-      const url = new URL('data/default-content.json', document.baseURI);
+      const url = new URL('default-content.json', document.baseURI);
       contentPromise = fetch(url.toString(), { cache: 'no-cache' }).then(response => {
         if (!response.ok) throw new Error('Website content could not be loaded (' + response.status + ').');
         return response.json();

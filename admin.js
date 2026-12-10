@@ -13,7 +13,7 @@
   async function loadPublished() {
     setStatus('Loading the current website content…');
     try {
-      const response = await fetch(new URL('data/default-content.json', document.baseURI).toString(), { cache: 'no-cache' });
+      const response = await fetch(new URL('default-content.json', document.baseURI).toString(), { cache: 'no-cache' });
       if (!response.ok) throw new Error('The content file could not be loaded (' + response.status + ').');
       const value = await response.json();
       editor.value = JSON.stringify(value, null, 2);
@@ -63,7 +63,7 @@
       anchor.click();
       anchor.remove();
       URL.revokeObjectURL(url);
-      setStatus('Updated default-content.json downloaded. Replace data/default-content.json on your web host to publish your changes.', 'ok');
+      setStatus('Updated default-content.json downloaded. Replace default-content.json on your web host to publish your changes.', 'ok');
     } catch (error) {
       setStatus(error.message, 'error');
     }

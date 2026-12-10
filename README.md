@@ -1,6 +1,6 @@
 # Local Treats Ice Cream Website
 
-A simple static website. Upload everything in this folder to any web host.
+A simple static website. Upload every file in this folder (there are no sub-folders) to any web host.
 
 ## Files
 
@@ -11,9 +11,10 @@ A simple static website. Upload everything in this folder to any web host.
 | `pay.html` | EFT banking details with copy buttons |
 | `confirm.html` | Subscription confirmation page |
 | `admin.html` | No-login content editor |
-| `css/`, `js/` | Styles and scripts |
-| `data/default-content.json` | All editable text, menu, prices, media and payment details |
-| `emailjs-templates/` | Email HTML to paste into EmailJS |
+| `styles.css`, `admin.css` | Styles |
+| `*.js` | Scripts (`config.js` holds the EmailJS keys) |
+| `default-content.json` | All editable text, menu, prices, media and payment details |
+| `emailjs-*.html` | Email HTML to paste into EmailJS (not used by the site itself) |
 | `*.jpg`, `*.mp4` | Photos, menu poster, videos and video posters (all in this main folder) |
 
 ## Run locally
@@ -26,17 +27,17 @@ Open `http://localhost:8000`. Don't open the HTML files straight from disk; the 
 
 ## Admin editor
 
-Open `admin.html`, edit the JSON, click **Validate JSON**, then **Download updated JSON**. Replace `data/default-content.json` on your host with the downloaded file.
+Open `admin.html`, edit the JSON, click **Validate JSON**, then **Download updated JSON**. Replace `default-content.json` on your host with the downloaded file.
 
 ## EmailJS subscription setup
 
-Keys are in `js/config.js`. In EmailJS (template `template_d7kesdf`):
+Keys are in `config.js`. In EmailJS (template `template_d7kesdf`):
 
 - To Email: `{{to_email}}`
 - From Name: `{{business_name}}`
 - Reply-To: `{{reply_to}}`
 - Subject: `Thanks for subscribing to {{business_name}}`
 - BCC: your business inbox (recommended)
-- Paste `emailjs-templates/confirm-subscription.html` into the HTML editor.
+- Paste `emailjs-confirm-subscription.html` into the HTML editor.
 
 Restrict the EmailJS allowed domains to your website. Unsubscribes are handled manually.
