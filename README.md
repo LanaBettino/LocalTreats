@@ -27,7 +27,7 @@ Open `http://localhost:8000`. Don't open the HTML files straight from disk; the 
 
 ## Admin editor
 
-Open `admin.html`, edit the JSON, click **Validate JSON**, then **Download updated JSON**. Replace `default-content.json` on your host with the downloaded file.
+Open `admin.html`, change the fields, then click **Save changes**. Replace `default-content.json` on your host with the downloaded file.
 
 ## EmailJS subscription setup
 

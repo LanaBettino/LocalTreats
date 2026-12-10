@@ -3,40 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Editor | Local Treats Ice Cream</title>
+<title>Admin | Local Treats Ice Cream</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html"><span class="logo">LT</span><span>Local Treats <small>Ice Cream</small></span></a>
-  <div class="top-actions"><span class="open-label">Public content editor · No login</span><a class="site-link" href="index.html">View website ↗</a></div>
+  <a class="site-link" href="index.html">View website ↗</a>
 </header>
 <main class="shell">
   <section class="intro">
-    <p class="eyebrow">ADMINISTRATION</p>
-    <h1>Website content editor</h1>
-    <p>Edit the website content file, validate it, then download the updated JSON. This static admin page has no login and does not connect to a database.</p>
+    <p class="eyebrow">ADMIN</p>
+    <h1>Edit your website</h1>
+    <p>Change anything below, then press <b>Save changes</b> at the bottom. Your browser will download a file called <code>default-content.json</code>. Upload that file to your website (replace the old one) and your changes go live.</p>
   </section>
-  <section class="notice" role="note">
-    <strong>How publishing works</strong>
-    <p>This website is made of static files. The editor cannot overwrite files on your host directly. After downloading, replace <code>default-content.json</code> on your web host with the downloaded file to publish your changes.</p>
-  </section>
-  <section class="editor-card">
-    <div class="editor-heading"><div><h2>Website content (JSON)</h2><p>Keep the JSON structure valid. Make a backup before large edits.</p></div><span class="file-chip">default-content.json</span></div>
-    <label class="sr-only" for="contentEditor">Website content JSON</label>
-    <textarea id="contentEditor" spellcheck="false" aria-describedby="editorHelp" placeholder="Loading website content…"></textarea>
-    <p id="editorHelp" class="helper">Tip: menu prices are under <code>menu</code>, flavours under <code>flavours</code>, photos and videos under <code>media</code>, business details under <code>business</code>.</p>
-    <div class="status" id="editorStatus" role="status" aria-live="polite">Loading the current website content…</div>
-    <div class="controls">
-      <label class="button secondary file-button">Open JSON file<input id="openFile" type="file" accept=".json,application/json"></label>
-      <button class="button secondary" id="reloadButton" type="button">Reload published content</button>
-      <button class="button secondary" id="validateButton" type="button">Validate JSON</button>
-      <button class="button primary" id="downloadButton" type="button">Download updated JSON</button>
-    </div>
-  </section>
-  <footer class="footnote">No account system · No database · Changes are published by replacing default-content.json on your host.</footer>
+  <div id="app"><p class="helper">Loading…</p></div>
 </main>
+<div class="savebar">
+  <span id="msg" role="status" aria-live="polite">No changes yet</span>
+  <button class="button primary" id="save" type="button">Save changes</button>
+</div>
 <script src="admin.js"></script>
 </body>
 </html>
