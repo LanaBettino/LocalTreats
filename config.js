@@ -3,6 +3,6 @@ window.APP_CONFIG = {
   emailjs: {
     publicKey: "Ho3XNGvDrUyYdjwn4",
     serviceId: "lanabettino_10",
-    confirmTemplateId: "template_d7kesdf"
+    subscriptionTemplateId: "template_d7kesdf"
   }
 };

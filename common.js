@@ -1,9 +1,6 @@
-/* Shared helpers and EmailJS subscription handling. No database or subscriber storage. */
+/* Shared website helpers and subscription form handling. No subscriber storage. */
 (function () {
   'use strict';
-  const CFG = window.APP_CONFIG || {};
-  const EJ = CFG.emailjs || {};
-  const EJ_READY = Boolean(EJ.publicKey && EJ.serviceId && EJ.confirmTemplateId);
 
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -56,44 +53,10 @@
     }
   }
 
-  /* Load and initialize the EmailJS browser SDK only when configuration exists. */
-  let emailJsPromise;
-  function loadEmailJs() {
-    if (!EJ_READY) return Promise.reject(new Error('EmailJS has not been configured.'));
-    if (window.emailjs) {
-      if (!window.__localTreatsEmailJsInitialized) {
-        window.emailjs.init({ publicKey: EJ.publicKey });
-        window.__localTreatsEmailJsInitialized = true;
-      }
-      return Promise.resolve(window.emailjs);
-    }
-    if (!emailJsPromise) {
-      emailJsPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
-        script.async = true;
-        script.onload = () => {
-          if (!window.emailjs) return reject(new Error('EmailJS loaded but its browser API was not found.'));
-          window.emailjs.init({ publicKey: EJ.publicKey });
-          window.__localTreatsEmailJsInitialized = true;
-          resolve(window.emailjs);
-        };
-        script.onerror = () => reject(new Error('EmailJS could not load. Check your internet connection or CDN access.'));
-        document.head.appendChild(script);
-      }).catch(error => {
-        emailJsPromise = null;
-        throw error;
-      });
-    }
-    return emailJsPromise;
-  }
-
-  const Mailer = {
-    live: EJ_READY,
-    async sendSubscription(params) {
-      const emailJs = await loadEmailJs();
-      return emailJs.send(EJ.serviceId, EJ.confirmTemplateId, params);
-    }
+  /* EmailJS lives in email.js; this wrapper preserves the existing App.Mailer API. */
+  const Mailer = window.EmailService || {
+    live: false,
+    sendSubscription: () => Promise.reject(new Error('EmailJS is not configured.'))
   };
 
   function bindSubscribe(form, business) {
@@ -129,7 +92,7 @@
           site_url: location.origin + location.pathname.replace(/[^/]*$/, '')
         });
         form.reset();
-        say('Thank you! Your subscription request has been sent. Please check your inbox for our email.', 'ok');
+        say('Thank you! Your subscription request has been received. A welcome email should arrive shortly.', 'ok');
       } catch (error) {
         console.error('EmailJS subscription error:', error);
         say('We could not send your subscription. Please try again later or contact us on WhatsApp.', 'err');

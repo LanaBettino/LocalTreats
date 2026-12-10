@@ -13,9 +13,9 @@ A simple static website. Upload every file in this folder to Vercel (via GitHub)
 | `admin.html` | Admin page (password to save) |
 | `api/content.js`, `package.json` | Small Vercel function that saves and serves the content |
 | `styles.css`, `admin.css` | Styles |
-| `*.js` | Scripts (`config.js` holds the EmailJS keys) |
+| `*.js` | Website scripts (`email.js` sends subscription emails; `config.js` holds EmailJS settings) |
 | `default-content.json` | All editable text, menu, prices, media and payment details |
-| `emailjs-*.html` | Email HTML to paste into EmailJS (not used by the site itself) |
+| `emailjs-subscription-welcome.html` | Welcome email HTML to paste into EmailJS |
 | `*.jpg`, `*.mp4` | Photos, menu poster, videos and video posters (all in this main folder) |
 
 ## Run locally
@@ -40,13 +40,17 @@ The `api/` folder and `package.json` must be uploaded too (keep `content.js` ins
 
 ## EmailJS subscription setup
 
-Keys are in `config.js`. In EmailJS (template `template_d7kesdf`):
+The website loads `email.js` after `config.js` and before `common.js`. In `config.js`, set the EmailJS public key, service ID and `subscriptionTemplateId`. The existing template ID is `template_d7kesdf`.
+
+In the matching EmailJS template, use these settings:
 
 - To Email: `{{to_email}}`
 - From Name: `{{business_name}}`
 - Reply-To: `{{reply_to}}`
 - Subject: `Thanks for subscribing to {{business_name}}`
 - BCC: your business inbox (recommended)
-- Paste `emailjs-confirm-subscription.html` into the HTML editor.
+- HTML body: paste the contents of `emailjs-subscription-welcome.html`.
 
-Restrict the EmailJS allowed domains to your website. Unsubscribes are handled manually.
+This welcome template contains no “Confirm my subscription” button or confirmation link. If a separate mailing-list provider is sending the button, disable double opt-in in that provider as well; changing the EmailJS template alone cannot remove a button injected by another service.
+
+The current website sends a welcome email but does not save email addresses to a subscriber database or automatically send future campaigns. Unsubscribe requests must be handled manually. Restrict the EmailJS allowed domains to your published website.
