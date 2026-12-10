@@ -10,8 +10,7 @@
   }
 
   async function go() {
-    const content = await loadForPage();
-    App.bindSubscribe($('#subForm'), content.business || {});
+    await loadForPage();
   }
 
   async function pay() {
